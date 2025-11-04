@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>{% block title %}Money Tracker System{% endblock title %}</title>
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="#">
+    <meta name="keywords" content="Money Tracker System, Finance Management, Expense Tracker, Income Tracker, Budget App, Personal Finance, Django, Bootstrap, Responsive Dashboard, Money Management, Savings, Reports, Analytics, Smart Budgeting">
+    <meta name="author" content="#">
+    <!-- Favicon icon -->
+    <link rel="icon" href="{% static 'assets\images\favicon.ico' %}" type="image/x-icon">
+    <!-- Google font-->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600" rel="stylesheet">
+    <!-- Required Fremwork -->
+    <link rel="stylesheet" type="text/css" href="{% static 'bower_components\bootstrap\css\bootstrap.min.css' %}">
+    <!-- feather Awesome -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets\icon\feather\css\feather.css' %}">
+    <!-- Style.css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets\css\style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'assets\css\jquery.mCustomScrollbar.css' %}">
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    {% comment %} <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"> {% endcomment %}
+    <!-- JS CDN-->
+    {% comment %} <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script> {% endcomment %}
+</head>
+
+<body>
+
+    
+    {% block content %}
+        
+    {% endblock content %}
+        
+    <!-- Required Jquery -->
+    <script data-cfasync="false" src="..\..\..\cdn-cgi\scripts\5c5dd728\cloudflare-static\email-decode.min.js"></script><script type="text/javascript" src="{% static 'bower_components\jquery\js\jquery.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'bower_components\jquery-ui\js\jquery-ui.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'bower_components\popper.js\js\popper.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'bower_components\bootstrap\js\bootstrap.min.js' %}"></script>
+    <!-- jquery slimscroll js -->
+    <script type="text/javascript" src="{% static 'bower_components\jquery-slimscroll\js\jquery.slimscroll.js' %}"></script>
+    <!-- modernizr js -->
+    <script type="text/javascript" src="{% static 'bower_components\modernizr\js\modernizr.js' %}"></script>
+    <!-- Chart js -->
+    <script type="text/javascript" src="{% static 'bower_components\chart.js\js\Chart.js' %}"></script>
+    <!-- amchart js -->
+    <script src="{% static 'assets\pages\widget\amchart\amcharts.js' %}"></script>
+    <script src="{% static 'assets\pages\widget\amchart\serial.js' %}"></script>
+    <script src="{% static 'assets\pages\widget\amchart\light.js' %}"></script>
+    <script src="{% static 'assets\js\jquery.mCustomScrollbar.concat.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets\js\SmoothScroll.js' %}"></script>
+    <script src="{% static 'assets\js\pcoded.min.js' %}"></script>
+    <!-- custom js -->
+    <script src="{% static 'assets\js\vartical-layout.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets\pages\dashboard\custom-dashboard.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets\js\script.min.js' %}"></script>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-23581568-13"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-23581568-13');
+</script>
+</body>
+
+</html>
+{% comment %} End of the base {% endcomment %}
