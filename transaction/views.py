@@ -42,9 +42,14 @@ def edit_transaction(request, pk):
 
 # Delete a transaction
 def delete_transaction(request, pk):
-    transaction = get_object_or_404(Transaction, pk=pk)
-    if request.method == 'POST':
-        transaction.delete()
-        messages.success(request, 'Transaction deleted successfully!')
-        return redirect('transaction:transaction_list')
-    return render(request, 'transaction/delete_transaction.html', {'transaction': transaction})
+    transaction = get_object_or_404(Transaction, pk=pk, user=request.user)
+    transaction.is_deleted = True
+    transaction.delete_at = timezone.now()
+    transaction.save()
+    messages.success(request, 'Transaction moved to trash.')
+    return redirect('transaction:transaction_list')
+    # if request.method == 'POST':
+    #     transaction.delete()
+    #     messages.success(request, 'Transaction deleted successfully!')
+    #     return redirect('transaction:transaction_list')
+    # return render(request, 'transaction/delete_transaction.html', {'transaction': transaction})
