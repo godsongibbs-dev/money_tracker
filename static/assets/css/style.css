@@ -9126,7 +9126,13 @@ ul {
 
 a {
     font-size: 13px;
-    color: #404E67
+    color: #404E67;
+    text-decoration: none;
+    
+}
+
+a:hover {
+    text-decoration: none;
 }
 
 @media only screen and (min-width: 1400px) {

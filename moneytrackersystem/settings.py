@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'budget',
     'category',
     'transaction',
+    'users',
 ]
 
 MIDDLEWARE = [
