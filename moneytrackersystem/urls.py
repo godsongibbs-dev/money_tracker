@@ -23,4 +23,5 @@ urlpatterns = [
     path('', views.home, name='home'),
     path('dashboard/', views.dashboard, name='dashboard'),
     path('transaction/', include('transaction.urls')),
+    path('users/', include('users.urls')),
 ]

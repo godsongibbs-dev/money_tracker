@@ -1,11 +1,20 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .forms import TransactionForm
 from .models import Transaction
+from .forms import TransactionForm
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
+# Create a Transaction List
+@login_required
+# Only fetch transaction of the logged-in user
+def transaction_list(request):
+    transactions = Transaction.objects.filter(user=request.user).order_by('-date')
+    return render(request, 'transaction/transaction_list.html', {'transactions': transactions})
+
 
 # Add transaction
+@login_required
 def add_transaction(request):
     if request.method == 'POST':
         form = TransactionForm(request.POST)
@@ -22,34 +31,24 @@ def add_transaction(request):
         form = TransactionForm()
     return render(request, 'transaction/add_transaction.html', {'form': form})
 
-# Create a Transaction List
-def transaction_list(request):
-    transactions = Transaction.objects.filter(user=request.user, is_deleted=False).order_by('-date') # Fetch all Transaction Records from the database
-    return render(request, 'transaction/transaction_list.html', {'transactions': transactions})
-
 # Edit an existing transaction
+@login_required
 def edit_transaction(request, pk):
     transaction = get_object_or_404(Transaction, pk=pk, user=request.user) # only own transaction
     if request.method == 'POST':
         form = TransactionForm(request.POST, instance=transaction)
         if form.is_valid():
             form.save()
-            messages.success(request, 'Transaction update successfully!')
+            messages.success(request, 'Transaction updated successfully!')
             return redirect('transaction:transaction_list')
     else:
         form = TransactionForm(instance=transaction)
     return render(request, 'transaction/edit_transaction.html', {'form': form})
 
 # Delete a transaction
+@login_required
 def delete_transaction(request, pk):
     transaction = get_object_or_404(Transaction, pk=pk, user=request.user)
-    transaction.is_deleted = True
-    transaction.delete_at = timezone.now()
-    transaction.save()
-    messages.success(request, 'Transaction moved to trash.')
+    transaction.delete()
+    messages.success(request, 'Transaction deleted successfully!.')
     return redirect('transaction:transaction_list')
-    # if request.method == 'POST':
-    #     transaction.delete()
-    #     messages.success(request, 'Transaction deleted successfully!')
-    #     return redirect('transaction:transaction_list')
-    # return render(request, 'transaction/delete_transaction.html', {'transaction': transaction})

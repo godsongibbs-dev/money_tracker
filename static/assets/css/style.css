@@ -1567,7 +1567,8 @@
     color: #fff;
     cursor: pointer;
     -webkit-transition: all ease-in 0.3s;
-    transition: all ease-in 0.3s
+    transition: all ease-in 0.3s;
+    border-radius: 0px;
 }
 
 .btn-primary:hover, .wizard>.actions a:hover, .sweet-alert button.confirm:hover {
@@ -24069,4 +24070,35 @@ span.value {
 .done-task span, .done-task .captions {
     color: #919aa3;
     text-decoration: line-through
+}
+
+.header-navbar .navbar-wrapper .navbar-container .header-notification .profile-notification a {
+    font-size: 15px;
+    vertical-align: top;
+    padding-left: 0;
+    text-decoration: none;
+}
+
+button.register-btn, button.login-btn {
+    color: #fff;
+    padding: 10px 10px;
+    background-color: #004547;
+    border-radius: 0px;
+    transition: all;
+}
+
+button.register-btn:hover, button.login-btn:hover {
+    background: #000000;
+    color: #fff;
+}
+
+.card-block .form-control {
+    font-size: 12px;
+    border-radius: 2px;
+    border: 1px solid #ccc;
+    padding: 10px 25px 10px 10px;
+}
+
+a {
+    text-decoration: none !important;
 }

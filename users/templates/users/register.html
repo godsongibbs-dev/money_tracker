@@ -1,0 +1,78 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+{% block title %} Dashboard - Transaction List {% endblock title %}
+  {% block content %}
+
+    {% include 'pre-loader.html' %}
+    <section class="login-block">
+        <!-- Container-fluid starts -->
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12">
+                     {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                    <form class="md-float-material form-material" method="post" action="">
+                        {% csrf_token %}
+                        <div class="text-center">
+                            <img src="{% static 'assets\images\logo.png' %} " alt="logo.png">
+                            {% if errors.invalid %}
+                                <div class="alert alert-danger">{{ errors.invalid }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="auth-box card">
+                            <div class="card-block">
+                                <div class="row m-b-20">
+                                    <div class="col-md-12">
+                                        <h3 class="text-center txt-primary">Create Account.</h3>
+                                    </div>
+                                </div>
+                                <div class="form-group form-primary">
+                                    <input type="text" name="username" class="form-control" placeholder="Username" required value="{{ data.username|default:'' }}">
+                                    {% if errors.username %}<small class="text-danger d-block mt-1">{{ errors.username }}</small>{% endif %}
+                                </div>
+                                <div class="form-group form-primary">
+                                    <input type="email" name="email" class="form-control" placeholder="Email" required value="{{ data.email|default:'' }}">
+                                    {% if errors.email %}<small class="text-danger d-block mt-1">{{ errors.email }}</small>{% endif %}
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group form-primary">
+                                            <input type="password" name="password" class="form-control" placeholder="Password" autocomplete="off" required>
+                                            {% if errors.password %}<small class="text-danger d-block mt-1">{{ errors.password }}</small>{% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group form-primary">
+                                            <input type="password" name="password2" class="form-control" placeholder="Confirm Password" autocomplete="off" required>
+                                            {% if errors.password2 %}<small class="text-danger d-block mt-1">{{ errors.password2  }}</small>{% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row m-t-30">
+                                    <div class="col-md-12">
+                                        <button type="submit" class="btn register-btn btn-md btn-block waves-effect text-center m-b-20">Register</button>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <p class="text-inverse text-center">Already have an account?<a href="{% url 'users:login' %}"> Login</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <!-- end of col-sm-12 -->
+            </div>
+            <!-- end of row -->
+        </div>
+        <!-- end of container-fluid -->
+    </section>
+  {% endblock content %}
