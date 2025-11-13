@@ -17,7 +17,7 @@
                             </div>
                         {% endfor %}
                     {% endif %}
-                    <form class="md-float-material form-material" method="post" action="">
+                    <form class="md-float-material form-material" method="post" action="" encrypt="multipart/form-data">
                         {% csrf_token %}
                         <div class="text-center">
                             <img src="{% static 'assets\images\logo.png' %} " alt="logo.png">
@@ -32,13 +32,28 @@
                                         <h3 class="text-center txt-primary">Create Account.</h3>
                                     </div>
                                 </div>
-                                <div class="form-group form-primary">
-                                    <input type="text" name="username" class="form-control" placeholder="Username" required value="{{ data.username|default:'' }}">
-                                    {% if errors.username %}<small class="text-danger d-block mt-1">{{ errors.username }}</small>{% endif %}
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group form-primary">
+                                            <input type="text" name="full_name" class="form-control" placeholder="Full Name" autocomplete="off" required>
+                                            {% if errors.full_name %}<small class="text-danger d-block mt-1">{{ errors.full_name }}</small>{% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group form-primary">
+                                            <input type="text" name="username" class="form-control" placeholder="Username" required value="{{ data.username|default:'' }}">
+                                            {% if errors.username %}<small class="text-danger d-block mt-1">{{ errors.username }}</small>{% endif %}
+                                        </div>
+                                    </div>
                                 </div>
+                                
                                 <div class="form-group form-primary">
                                     <input type="email" name="email" class="form-control" placeholder="Email" required value="{{ data.email|default:'' }}">
                                     {% if errors.email %}<small class="text-danger d-block mt-1">{{ errors.email }}</small>{% endif %}
+                                </div>
+                                <div class="form-group form-primary">
+                                    <input type="text" name="phone" class="form-control" placeholder="Phone Number" required value="{{ data.phone|default:'' }}">
+                                    {% if errors.phone %}<small class="text-danger d-block mt-1">{{ errors.phone }}</small>{% endif %}
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-6">
@@ -53,6 +68,10 @@
                                             {% if errors.password2 %}<small class="text-danger d-block mt-1">{{ errors.password2  }}</small>{% endif %}
                                         </div>
                                     </div>
+                                </div>
+                                <div class="form-group form-primary">
+                                    <input type="file" name="profile_picture" class="form-control" placeholder="Profile Picture" required>
+                                    {% if errors.profile_picture %}<small class="text-danger d-block mt-1">{{ errors.profile_picture }}</small>{% endif %}
                                 </div>
                                 <div class="row m-t-30">
                                     <div class="col-md-12">

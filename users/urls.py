@@ -10,9 +10,10 @@ urlpatterns = [
     path('logout/', views.logout_view, name='logout'),
     
     # Dashboards
-    path('dashboard/', views.user_dashboard, name='user_dashboard'),
-    path('admin-dashboard/', views.admin_dashboard, name='admin_dashboard'),
-    # path('view-user/<int:user_id>/', views.view_user_dashboard, name='view_user_dashboard'),
+    path('user-dashboard/', views.user_dashboard, name='user_dashboard'),
+#     path('admin-dashboard/', views.admin_dashboard, name='admin_dashboard'),
+    path('view-user/<int:user_id>/', views.view_user_dashboard, name='view_user_dashboard'),
+    path('user-transactions/', views.transaction_list, name='user_transaction'),
     
     # Profile Management
     path('profile/', views.profile_view, name='profile'),

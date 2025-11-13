@@ -17,16 +17,25 @@
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600" rel="stylesheet">
     <!-- Required Fremwork -->
     <link rel="stylesheet" type="text/css" href="{% static 'bower_components\bootstrap\css\bootstrap.min.css' %}">
+    <!-- ico font -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets\icon\icofont\css\icofont.css' %}">
     <!-- feather Awesome -->
     <link rel="stylesheet" type="text/css" href="{% static 'assets\icon\feather\css\feather.css' %}">
+    <!-- feather Awesome -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets\icon\feather\css\feather.css' %}">
+     <!-- Date-time picker css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets\pages\advance-elements\css\bootstrap-datetimepicker.css' %}">
+    <!-- Date-range picker css  -->
+    <link rel="stylesheet" type="text/css" href="{% static 'bower_components\bootstrap-daterangepicker\css\daterangepicker.css' %}">
+    <!-- Date-Dropper css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'bower_components\datedropper\css\datedropper.min.css' %}">
+    <!-- themify-icons line icon -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets\icon\themify-icons\themify-icons.css' %}">
     <!-- Style.css -->
     <link rel="stylesheet" type="text/css" href="{% static 'assets\css\style.css' %}">
     <link rel="stylesheet" type="text/css" href="{% static 'assets\css\jquery.mCustomScrollbar.css' %}">
     <!-- Bootstrap CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    {% comment %} <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"> {% endcomment %}
-    <!-- JS CDN-->
-    {% comment %} <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script> {% endcomment %}
 </head>
 
 <body>
@@ -37,7 +46,8 @@
     {% endblock content %}
         
     <!-- Required Jquery -->
-    <script data-cfasync="false" src="..\..\..\cdn-cgi\scripts\5c5dd728\cloudflare-static\email-decode.min.js"></script><script type="text/javascript" src="{% static 'bower_components\jquery\js\jquery.min.js' %}"></script>
+    <script data-cfasync="false" src="..\..\..\cdn-cgi\scripts\5c5dd728\cloudflare-static\email-decode.min.js"></script>
+    <script type="text/javascript" src="{% static 'bower_components\jquery\js\jquery.min.js' %}"></script>
     <script type="text/javascript" src="{% static 'bower_components\jquery-ui\js\jquery-ui.min.js' %}"></script>
     <script type="text/javascript" src="{% static 'bower_components\popper.js\js\popper.min.js' %}"></script>
     <script type="text/javascript" src="{% static 'bower_components\bootstrap\js\bootstrap.min.js' %}"></script>
@@ -54,6 +64,27 @@
     <script src="{% static 'assets\js\jquery.mCustomScrollbar.concat.min.js' %}"></script>
     <script type="text/javascript" src="{% static 'assets\js\SmoothScroll.js' %}"></script>
     <script src="{% static 'assets\js\pcoded.min.js' %}"></script>
+    <script src="{% static 'assets\pages\user-profile.js' %}"></script>
+    <script src="{% static 'assets\js\pcoded.min.js' %}"></script>
+    <script src="{% static 'assets\js\vartical-layout.min.js' %}"></script>
+    <script src="{% static 'assets\js\jquery.mCustomScrollbar.concat.min.js' %}"></script>
+    <!-- Date-range picker js -->
+    <script type="text/javascript"
+        src="{% static 'bower_components\bootstrap-daterangepicker\js\daterangepicker.js' %}"></script>
+    <!-- Date-dropper js -->
+    <script type="text/javascript" src="{% static 'bower_components\datedropper\js\datedropper.min.js' %}"></script>
+    <!-- data-table js -->
+    <script src="{% static 'bower_components\datatables.net\js\jquery.dataTables.min.js' %}"></script>
+    <script src="{% static 'bower_components\datatables.net-bs4\js\dataTables.bootstrap4.min.js' %}"></script>
+    <script src="{% static 'bower_components\datatables.net-responsive\js\dataTables.responsive.min.js' %}"></script>
+    <script src="{% static 'bower_components\datatables.net-responsive-bs4\js\responsive.bootstrap4.min.js' %}"></script>
+     <!-- i18next.min.js -->
+    <script type="text/javascript" src="{% static 'bower_components\i18next\js\i18next.min.js' %}"></script>
+    <script type="text/javascript"
+        src="{% static 'bower_components\i18next-xhr-backend\js\i18nextXHRBackend.min.js' %}"></script>
+    <script type="text/javascript"
+        src="{% static 'bower_components\i18next-browser-languagedetector\js\i18nextBrowserLanguageDetector.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'bower_components\jquery-i18next\js\jquery-i18next.min.js' %}"></script>
     <!-- custom js -->
     <script src="{% static 'assets\js\vartical-layout.min.js' %}"></script>
     <script type="text/javascript" src="{% static 'assets\pages\dashboard\custom-dashboard.js' %}"></script>

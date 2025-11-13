@@ -122,7 +122,7 @@
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="auth-normal-sign-in.htm">
+                                            <a href=" {% url 'users:logout' %} ">
                                                 <i class="feather icon-log-out"></i> Logout
                                             </a>
                                         </li>
@@ -246,46 +246,32 @@
                 <div class="pcoded-wrapper">
                     <nav class="pcoded-navbar">
                         <div class="pcoded-inner-navbar main-menu">
-                            <div class="pcoded-navigatio-lavel">Navigation</div>
+                            <div class="pcoded-navigatio-lavel">Admin Profle</div>
                             <ul class="pcoded-item pcoded-left-item">
                                    
                                 <li class="active">
+                                    <a href="{% url 'dashboard' %}">
+                                        <span class="pcoded-micon"><i class="feather icon-user"></i></span>
+                                        <span class="pcoded-mtext">{{ user.username }}</span>
+                                    </a>
+                                    <hr style="background: grey;">
+                                </li>
+                               
+                            </ul>
+                            <ul class="pcoded-item pcoded-left-item">
+                                <li class="">
                                     <a href="{% url 'dashboard' %}">
                                         <span class="pcoded-micon"><i class="feather icon-layout"></i></span>
                                         <span class="pcoded-mtext">Dashboard</span>
                                     </a>
                                 </li>
-                                {% comment %} <li class="">
-                                    <a href="dashboard-crm.htm">
-                                        <span class="pcoded-mtext">CRM</span>
-                                    </a>
-                                </li>
-                                <li class=" ">
-                                    <a href="dashboard-analytics.htm">
-                                        <span class="pcoded-mtext">Analytics</span>
-                                        <span class="pcoded-badge label label-info ">NEW</span>
-                                    </a>
-                                </li> {% endcomment %}
                             </ul>
-                          
                             <div class="pcoded-navigatio-lavel">Transactions Management</div>
                             <ul class="pcoded-item pcoded-left-item">
                                 <li class=" ">
                                     <a href="{% url 'transaction:transaction_list' %}">
                                         <span class="pcoded-micon"><i class="feather icon-credit-card"></i></span>
                                         <span class="pcoded-mtext">All Transactions</span>
-                                    </a>
-                                </li>
-                                <li class=" ">
-                                    <a href="chat.htm">
-                                        <span class="pcoded-micon"><i class="feather icon-trending-up"></i></span>
-                                        <span class="pcoded-mtext">Income</span>
-                                    </a>
-                                </li>
-                                 <li class=" ">
-                                    <a href="chat.htm">
-                                        <span class="pcoded-micon"><i class="feather icon-minus-circle"></i></span>
-                                        <span class="pcoded-mtext">Expenses</span>
                                     </a>
                                 </li>
                             </ul>
@@ -308,13 +294,36 @@
                             <ul class="pcoded-item pcoded-left-item">
                                <li class=" ">
                                     <a href="chat.htm">
-                                        <span class="pcoded-micon"><i class="feather icon-file-text"></i></span>
-                                        <span class="pcoded-mtext">Reports</span>
+                                        <span class="pcoded-micon"><i class="feather icon-trending-up"></i></span>
+                                        <span class="pcoded-mtext">Income Reports </span>
+                                    </a>
+                                </li>
+                                <li class=" ">
+                                    <a href="chat.htm">
+                                        <span class="pcoded-micon"><i class="feather icon-minus-circle"></i></span>
+                                        <span class="pcoded-mtext">Expenses Reports </span>
                                     </a>
                                 </li>
                             </ul>
-
-                            <div class="pcoded-navigatio-lavel">Support / Help</div>
+                            <div class="pcoded-navigatio-lavel">User Managements</div>
+                            <ul class="pcoded-item pcoded-left-item">
+                                <li class=" ">
+                                    <a href="{% url 'transaction:transaction_list' %}">
+                                        <span class="pcoded-micon"><i class="feather icon-users"></i></span>
+                                        <span class="pcoded-mtext">All Users</span>
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="pcoded-navigatio-lavel">End Session</div>
+                            <ul class="pcoded-item pcoded-left-item">
+                                <li class=" ">
+                                    <a href="{% url 'transaction:transaction_list' %}">
+                                        <span class="pcoded-micon"><i class="feather icon-lock"></i></span>
+                                        <span class="pcoded-mtext">Logout</span>
+                                    </a>
+                                </li>
+                            </ul>
+                            {% comment %} <div class="pcoded-navigatio-lavel">Support / Help</div>
                             <ul class="pcoded-item pcoded-left-item">
                                 <li class="">
                                     <a href="#" target="_blank">
@@ -322,7 +331,7 @@
                                         <span class="pcoded-mtext">AI Support Issue</span>
                                     </a>
                                 </li>
-                            </ul>
+                            </ul> {% endcomment %}
                         </div>
                     </nav>
                     <div class="pcoded-content">

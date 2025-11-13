@@ -85,44 +85,37 @@
                                     </ul>
                                 </div>
                             </li>
-                            <li class="header-notification">
-                                <div class="dropdown-primary dropdown">
-                                    <div class="displayChatbox dropdown-toggle" data-toggle="dropdown">
-                                        <i class="feather icon-message-square"></i>
-                                        <span class="badge bg-c-green">3</span>
-                                    </div>
-                                </div>
-                            </li>
+                          
                             <li class="user-profile header-notification">
-                                <div class="dropdown-primary dropdown">
+                                 <div class="dropdown-primary dropdown">
                                     <div class="dropdown-toggle" data-toggle="dropdown">
                                         <img src="{% static 'assets\images\avatar-4.jpg' %}" class="img-radius" alt="User-Profile-Image">
-                                        <span>John Doe</span>
+                                        <span>👋 Hi, {{user.username}} Welcome back!</span>
                                         <i class="feather icon-chevron-down"></i>
                                     </div>
                                     <ul class="show-notification profile-notification dropdown-menu" data-dropdown-in="fadeIn" data-dropdown-out="fadeOut">
-                                        <li>
+                                        {% comment %} <li>
                                             <a href="#!">
                                                 <i class="feather icon-settings"></i> Settings
                                             </a>
-                                        </li>
+                                        </li> {% endcomment %}
                                         <li>
-                                            <a href="user-profile.htm">
+                                            <a href="{% url 'users:profile' %}">
                                                 <i class="feather icon-user"></i> Profile
                                             </a>
                                         </li>
-                                        <li>
+                                        {% comment %} <li>
                                             <a href="email-inbox.htm">
                                                 <i class="feather icon-mail"></i> My Messages
                                             </a>
-                                        </li>
+                                        </li> {% endcomment %}
                                         <li>
                                             <a href="auth-lock-screen.htm">
-                                                <i class="feather icon-lock"></i> Lock Screen
+                                                <i class="feather icon-trash"></i> View Trash
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="auth-normal-sign-in.htm">
+                                            <a href="{% url 'users:logout' %} ">
                                                 <i class="feather icon-log-out"></i> Logout
                                             </a>
                                         </li>
@@ -246,80 +239,83 @@
                 <div class="pcoded-wrapper">
                     <nav class="pcoded-navbar">
                         <div class="pcoded-inner-navbar main-menu">
-                            <div class="pcoded-navigatio-lavel">Navigation</div>
+                            <div class="pcoded-navigatio-lavel">Admin Profle</div>
                             <ul class="pcoded-item pcoded-left-item">
                                    
                                 <li class="active">
-                                    <a href="{% url 'home' %}">
+                                    
+                                    {% if user.is_authenticated %}
+                                        <a href="{% url 'users:profile' %}">
+                                            <span class="pcoded-micon"><i class="feather icon-user"></i></span>
+                                            <span class="pcoded-mtext">{{ user.username }}</span>
+                                        </a>
+                                        {% else %}
+                                        <a href="{% url 'users:login' %}">
+                                            <span class="pcoded-micon"><i class="feather icon-user"></i></span>
+                                            <span class="pcoded-mtext">Guest</span>
+                                        </a>
+                                    {% endif %}
+                                        
+                                    
+                                    <hr style="background: grey;">
+                                </li>
+                            </ul>
+                            <div class="pcoded-navigatio-lavel">Navigation</div>
+                            <ul class="pcoded-item pcoded-left-item">
+                                {% if user.is_authenticated %}
+                                <li class="active">
+                                    <a href="{% url 'users:user_dashboard' %}">
                                         <span class="pcoded-micon"><i class="feather icon-layout"></i></span>
                                         <span class="pcoded-mtext">Dashboard</span>
                                     </a>
                                 </li>
-                                {% comment %} <li class="">
-                                    <a href="dashboard-crm.htm">
-                                        <span class="pcoded-mtext">CRM</span>
-                                    </a>
-                                </li>
-                                <li class=" ">
-                                    <a href="dashboard-analytics.htm">
-                                        <span class="pcoded-mtext">Analytics</span>
-                                        <span class="pcoded-badge label label-info ">NEW</span>
-                                    </a>
-                                </li> {% endcomment %}
+                                {% endif %}
+
                             </ul>
-                          
-                            <div class="pcoded-navigatio-lavel">Transactions Management</div>
                             <ul class="pcoded-item pcoded-left-item">
                                 <li class=" ">
                                     <a href="{% url 'transaction:transaction_list' %}">
                                         <span class="pcoded-micon"><i class="feather icon-credit-card"></i></span>
-                                        <span class="pcoded-mtext">All Transactions</span>
-                                    </a>
-                                </li>
-                                <li class=" ">
-                                    <a href="chat.htm">
-                                        <span class="pcoded-micon"><i class="feather icon-trending-up"></i></span>
-                                        <span class="pcoded-mtext">Income</span>
-                                    </a>
-                                </li>
-                                 <li class=" ">
-                                    <a href="chat.htm">
-                                        <span class="pcoded-micon"><i class="feather icon-minus-circle"></i></span>
-                                        <span class="pcoded-mtext">Expenses</span>
+                                        <span class="pcoded-mtext">Transactions</span>
                                     </a>
                                 </li>
                             </ul>
-                            <div class="pcoded-navigatio-lavel">Financial Planning</div>
                             <ul class="pcoded-item pcoded-left-item">
                                <li class=" ">
-                                    <a href="chat.htm">
+                                    <a href="">
                                         <span class="pcoded-micon"><i class="feather icon-pie-chart"></i></span>
                                         <span class="pcoded-mtext">Budget</span>
                                     </a>
                                 </li>
                                 <li class=" ">
-                                    <a href="chat.htm">
+                                    <a href="{% url 'transaction:category_list' %}">
                                         <span class="pcoded-micon"><i class="feather icon-list"></i></span>
                                         <span class="pcoded-mtext">Categories</span>
                                     </a>
                                 </li>
                             </ul>
-                            <div class="pcoded-navigatio-lavel">Analystics & Insights</div>
                             <ul class="pcoded-item pcoded-left-item">
                                <li class=" ">
-                                    <a href="chat.htm">
+                                    <a href="">
                                         <span class="pcoded-micon"><i class="feather icon-file-text"></i></span>
-                                        <span class="pcoded-mtext">Reports</span>
+                                        <span class="pcoded-mtext">Reports </span>
                                     </a>
                                 </li>
                             </ul>
-
-                            <div class="pcoded-navigatio-lavel">Support / Help</div>
                             <ul class="pcoded-item pcoded-left-item">
-                                <li class="">
-                                    <a href="#" target="_blank">
-                                        <span class="pcoded-micon"><i class="feather icon-headphones"></i></span>
-                                        <span class="pcoded-mtext">AI Support Issue</span>
+                                <li class=" ">
+                                    <a href="{% url 'users:profile' %}">
+                                        <span class="pcoded-micon"><i class="feather icon-user"></i></span>
+                                        <span class="pcoded-mtext">Profile</span>
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="pcoded-navigatio-lavel">End Session</div>
+                            <ul class="pcoded-item pcoded-left-item">
+                                <li class=" ">
+                                    <a href="{% url 'users:logout' %}">
+                                        <span class="pcoded-micon"><i class="feather icon-lock"></i></span>
+                                        <span class="pcoded-mtext">Logout</span>
                                     </a>
                                 </li>
                             </ul>
@@ -338,16 +334,13 @@
                                                     <div class="card-block">
                                                         <div class="row align-items-end">
                                                             <div class="col-8">
-                                                                <h4 class="text-white">$30200</h4>
-                                                                <h6 class="text-white m-b-0">All Earnings</h6>
+                                                                <h4 class="text-white">TZS {{ total_income|floatformat:0 }}</h4>
+                                                                <h6 class="text-white m-b-0">Total Income</h6>
                                                             </div>
                                                             <div class="col-4 text-right">
                                                                 <canvas id="update-chart-1" height="50"></canvas>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="card-footer">
-                                                        <p class="text-white m-b-0"><i class="feather icon-clock text-white f-14 m-r-10"></i>update : 2:15 am</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -356,16 +349,13 @@
                                                     <div class="card-block">
                                                         <div class="row align-items-end">
                                                             <div class="col-8">
-                                                                <h4 class="text-white">290+</h4>
-                                                                <h6 class="text-white m-b-0">Page Views</h6>
+                                                                <h4 class="text-white">TZS {{ total_expense|floatformat:0 }}</h4>
+                                                                <h6 class="text-white m-b-0">Total Expenses</h6>
                                                             </div>
                                                             <div class="col-4 text-right">
                                                                 <canvas id="update-chart-2" height="50"></canvas>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="card-footer">
-                                                        <p class="text-white m-b-0"><i class="feather icon-clock text-white f-14 m-r-10"></i>update : 2:15 am</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -374,16 +364,13 @@
                                                     <div class="card-block">
                                                         <div class="row align-items-end">
                                                             <div class="col-8">
-                                                                <h4 class="text-white">145</h4>
-                                                                <h6 class="text-white m-b-0">Task Completed</h6>
+                                                                <h4 class="text-white">TZS {{ balance|floatformat:0 }}</h4>
+                                                                <h6 class="text-white m-b-0">Balance</h6>
                                                             </div>
                                                             <div class="col-4 text-right">
                                                                 <canvas id="update-chart-3" height="50"></canvas>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="card-footer">
-                                                        <p class="text-white m-b-0"><i class="feather icon-clock text-white f-14 m-r-10"></i>update : 2:15 am</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -392,16 +379,13 @@
                                                     <div class="card-block">
                                                         <div class="row align-items-end">
                                                             <div class="col-8">
-                                                                <h4 class="text-white">500</h4>
-                                                                <h6 class="text-white m-b-0">Downloads</h6>
+                                                                <h4 class="text-white">TZS {{ monthly_saving|floatformat:0 }}</h4>
+                                                                <h6 class="text-white m-b-0">Saving This Month</h6>
                                                             </div>
                                                             <div class="col-4 text-right">
                                                                 <canvas id="update-chart-4" height="50"></canvas>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="card-footer">
-                                                        <p class="text-white m-b-0"><i class="feather icon-clock text-white f-14 m-r-10"></i>update : 2:15 am</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -425,27 +409,30 @@
                                                                 <table class="table table-striped">
                                                                     <thead>
                                                                         <tr>
-                                                                            <th>No</th>
-                                                                            <th>Title</th>
+                                                                            <th>Date</th>
                                                                             <th>Category</th>
                                                                             <th>Type</th>
                                                                             <th>Amount</th>
-                                                                            <th>Description</th>
-                                                                            <th>Date</th>
+                                                                            <th>Notes</th>
+                                                                            {% comment %} <th>Date</th> {% endcomment %}
                                                                             <th>Actions</th>
                                                                         </tr>
                                                                     </thead>
                                                                     <tbody>
-                                                                        {% for transaction in transactions %}
-                                                                        <tr>
-                                                                            <td>{{ transaction.id }}.</td>
-                                                                            <td>{{ transaction.title }}</td>
-                                                                            <td>{{ transaction.category.name }}</td>
-                                                                            <td>{{ transaction.transaction_type }}</td>
-                                                                            <td>{{ transaction.amount }}</td>
-                                                                            <td>{{ transaction.description }}</td>
-                                                                            <td>{{ transaction.date }}</td>
-                                                                            <td>
+                                                                            {% for transaction in transactions %}
+                                                                            <tr>
+                                                                                <td>{{ transaction.date|date:"M d, Y" }}</td>
+                                                                                <td>
+                                                                                {% if transaction.transaction_type == 'income' %}
+                                                                                    <small class="badge bg-success text-light">Income</small>
+                                                                                {% else %}
+                                                                                    <small class="badge bg-danger">Expense</small>
+                                                                                {% endif %}
+                                                                                </td>
+                                                                                <td>{{ transaction.category.name }}</td>
+                                                                                <td>TZS {{ transaction.amount|floatformat:0 }}</td>
+                                                                                <td>{{ transaction.description|default:"—" }}</td>
+                                                                                 <td>
                                                                                 <!-- Edit Button -->
                                                                                 <a href="{% url 'transaction:edit_transaction' transaction.id %}" class="btn btn-sm btn-primary">
                                                                                     <i class="feather icon-edit"></i>
@@ -456,15 +443,14 @@
                                                                                     <i class="feather icon-trash-2"></i>
                                                                                 </a>
                                                                             </td>
-                                                                        </tr>
-                                                                        {% empty %}
-                                                                        <tr>
-                                                                            <td colspan="5">No transactions found.</td>
-                                                                        </tr>
+                                                                            </tr>
+                                                                        
                                                                         {% endfor %}
+                                                                       
                                                                     </tbody>
                                                                 </table>
                                                             </div>
+                                                            
                                                         </div>
                                                     </div>
                                                    
@@ -475,9 +461,7 @@
                                     </div>
                                 </div>
 
-                                {% comment %} <div id="styleSelector">
-
-                                </div> {% endcomment %}
+                                
                             </div>
                         </div>
                     </div>
