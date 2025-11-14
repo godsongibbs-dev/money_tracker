@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.models import AbstractUser
-from .models import CustomUser
+from .models import CustomUser, Profile
 # from .forms import CustomUserCreationForm, CustomUserChangeForm
 # Register your models here.
 
@@ -20,3 +20,9 @@ class CustomUserAdmin(admin.ModelAdmin):
     )
     search_fields = ('email', 'username')
     ordering = ('email',)
+
+admin.site.register(Profile)
+class ProfileAdmin(admin.ModelAdmin):
+    list_display = ('user', 'full_name', 'email', 'phone', 'created_at')
+    search_fields = ('user__username', 'full_name', 'email', 'phone')
+    ordering = ('user__username',)

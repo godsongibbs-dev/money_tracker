@@ -26,6 +26,7 @@ urlpatterns = [
     path('dashboard/', views.dashboard, name='dashboard'),
     path('transaction/', include('transaction.urls')),
     path('users/', include('users.urls')),
+    path('income/', include('income.urls')),
 ]
 
 if settings.DEBUG:

@@ -380,9 +380,9 @@
                                                                 <div class="media-left">
                                                                     <a href="#" class="profile-image">
                                                                         
-                                                                        {% if user.profile.profile_picture %}
-                                                                            <img src="{{ user.profile.profile_picture.url }}" alt="{{ user.username }}'s Profile Picture" class="rounded-circle"
-                                                                                style="width: 120px; height: 120px; object-fit: cover;">
+                                                                        {% if user.profile.profile_image %}
+                                                                            <img src="{{ user.profile.profile_image.url }}" alt="{{ user.username }}'s Profile Picture" class="rounded-circle"
+                                                                                style="width: 100px; height: 100px; object-fit: cover;">
                                                                         {% else %}
                                                                             <img src="{% static 'assets\images\user-profile\user-img.jpg' %} " alt="Default Profile Picture" class="rounded-circle"
                                                                                 style="width: 120px; height: 120px; object-fit: cover;">

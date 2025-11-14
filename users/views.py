@@ -42,7 +42,7 @@ def register(request):
         phone = request.POST.get('phone').strip()
         password = request.POST.get('password')
         password2 = request.POST.get('password2')
-        profile_picture = request.FILES.get('profile_picture')
+        profile_image = request.FILES.get('profile_image')
         
         errors = {}        
         
@@ -78,8 +78,8 @@ def register(request):
             # Save Profile info
             user.profile.full_name = full_name
             user.profile.phone = phone
-            if profile_picture:
-                user.profile.profile_picture = profile_picture
+            if profile_image:
+                user.profile.profile_picture = profile_image
             user.profile.save()
             
             messages.success(request, "Registration successful. You can now log in.")
@@ -137,7 +137,7 @@ def user_dashboard(request):
         return redirect('dashboard') # Return to admin dashboard
 
     # Fetch only this user's transactions
-    transactions = Transaction.objects.filter(user=request.user).order_by('-date')
+    transactions = Transaction.objects.filter(user=request.user).order_by('-date')[:10] # get latest 10 transactions
 
     # Calculate total income and expenses
     total_income = transactions.filter(transaction_type='income').aggregate(Sum('amount'))['amount__sum'] or 0
