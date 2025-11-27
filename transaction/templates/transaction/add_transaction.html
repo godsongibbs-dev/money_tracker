@@ -41,50 +41,7 @@
                             </li>
                         </ul>
                         <ul class="nav-right">
-                            <li class="header-notification">
-                                <div class="dropdown-primary dropdown">
-                                    <div class="dropdown-toggle" data-toggle="dropdown">
-                                        <i class="feather icon-bell"></i>
-                                        <span class="badge bg-c-pink">5</span>
-                                    </div>
-                                    <ul class="show-notification notification-view dropdown-menu" data-dropdown-in="fadeIn" data-dropdown-out="fadeOut">
-                                        <li>
-                                            <h6>Notifications</h6>
-                                            <label class="label label-danger">New</label>
-                                        </li>
-                                        <li>
-                                            <div class="media">
-                                                <img class="d-flex align-self-center img-radius" src="{% static 'assets\images\avatar-4.jpg' %} " alt="Generic placeholder image">
-                                                <div class="media-body">
-                                                    <h5 class="notification-user">John Doe</h5>
-                                                    <p class="notification-msg">Lorem ipsum dolor sit amet, consectetuer elit.</p>
-                                                    <span class="notification-time">30 minutes ago</span>
-                                                </div>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="media">
-                                                <img class="d-flex align-self-center img-radius" src="..\files\assets\images\avatar-3.jpg" alt="Generic placeholder image">
-                                                <div class="media-body">
-                                                    <h5 class="notification-user">Joseph William</h5>
-                                                    <p class="notification-msg">Lorem ipsum dolor sit amet, consectetuer elit.</p>
-                                                    <span class="notification-time">30 minutes ago</span>
-                                                </div>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="media">
-                                                <img class="d-flex align-self-center img-radius" src="..\files\assets\images\avatar-4.jpg" alt="Generic placeholder image">
-                                                <div class="media-body">
-                                                    <h5 class="notification-user">Sara Soudein</h5>
-                                                    <p class="notification-msg">Lorem ipsum dolor sit amet, consectetuer elit.</p>
-                                                    <span class="notification-time">30 minutes ago</span>
-                                                </div>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </li>
+                           
                             <li class="header-notification">
                                 <div class="dropdown-primary dropdown">
                                     <div class="displayChatbox dropdown-toggle" data-toggle="dropdown">
@@ -244,87 +201,7 @@
             <!-- Sidebar inner chat end-->
             <div class="pcoded-main-container">
                 <div class="pcoded-wrapper">
-                    <nav class="pcoded-navbar">
-                        <div class="pcoded-inner-navbar main-menu">
-                            <div class="pcoded-navigatio-lavel">Navigation</div>
-                            <ul class="pcoded-item pcoded-left-item">
-                                   
-                                <li class="active">
-                                    <a href="{% url 'home' %}">
-                                        <span class="pcoded-micon"><i class="feather icon-layout"></i></span>
-                                        <span class="pcoded-mtext">Dashboard</span>
-                                    </a>
-                                </li>
-                                {% comment %} <li class="">
-                                    <a href="dashboard-crm.htm">
-                                        <span class="pcoded-mtext">CRM</span>
-                                    </a>
-                                </li>
-                                <li class=" ">
-                                    <a href="dashboard-analytics.htm">
-                                        <span class="pcoded-mtext">Analytics</span>
-                                        <span class="pcoded-badge label label-info ">NEW</span>
-                                    </a>
-                                </li> {% endcomment %}
-                            </ul>
-                          
-                            <div class="pcoded-navigatio-lavel">Transactions Management</div>
-                            <ul class="pcoded-item pcoded-left-item">
-                                <li class=" ">
-                                    <a href="{% url 'transaction:transaction_list' %}">
-                                        <span class="pcoded-micon"><i class="feather icon-credit-card"></i></span>
-                                        <span class="pcoded-mtext">All Transactions</span>
-                                    </a>
-                                </li>
-                                <li class=" ">
-                                    <a href="chat.htm">
-                                        <span class="pcoded-micon"><i class="feather icon-trending-up"></i></span>
-                                        <span class="pcoded-mtext">Income</span>
-                                    </a>
-                                </li>
-                                 <li class=" ">
-                                    <a href="chat.htm">
-                                        <span class="pcoded-micon"><i class="feather icon-minus-circle"></i></span>
-                                        <span class="pcoded-mtext">Expenses</span>
-                                    </a>
-                                </li>
-                            </ul>
-                            <div class="pcoded-navigatio-lavel">Financial Planning</div>
-                            <ul class="pcoded-item pcoded-left-item">
-                               <li class=" ">
-                                    <a href="chat.htm">
-                                        <span class="pcoded-micon"><i class="feather icon-pie-chart"></i></span>
-                                        <span class="pcoded-mtext">Budget</span>
-                                    </a>
-                                </li>
-                                <li class=" ">
-                                    <a href="chat.htm">
-                                        <span class="pcoded-micon"><i class="feather icon-list"></i></span>
-                                        <span class="pcoded-mtext">Categories</span>
-                                    </a>
-                                </li>
-                            </ul>
-                            <div class="pcoded-navigatio-lavel">Analystics & Insights</div>
-                            <ul class="pcoded-item pcoded-left-item">
-                               <li class=" ">
-                                    <a href="chat.htm">
-                                        <span class="pcoded-micon"><i class="feather icon-file-text"></i></span>
-                                        <span class="pcoded-mtext">Reports</span>
-                                    </a>
-                                </li>
-                            </ul>
-
-                            <div class="pcoded-navigatio-lavel">Support / Help</div>
-                            <ul class="pcoded-item pcoded-left-item">
-                                <li class="">
-                                    <a href="#" target="_blank">
-                                        <span class="pcoded-micon"><i class="feather icon-headphones"></i></span>
-                                        <span class="pcoded-mtext">AI Support Issue</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </nav>
+                    {% include 'sidebar.html' %}
                     <div class="pcoded-content">
                         <div class="pcoded-inner-content">
                             <div class="main-body">
@@ -338,16 +215,13 @@
                                                     <div class="card-block">
                                                         <div class="row align-items-end">
                                                             <div class="col-8">
-                                                                <h4 class="text-white">$30200</h4>
-                                                                <h6 class="text-white m-b-0">All Earnings</h6>
+                                                                <h4 class="text-white">TZS {{ total_income|floatformat:0 }}</h4>
+                                                                <h6 class="text-white m-b-0">Total Income</h6>
                                                             </div>
                                                             <div class="col-4 text-right">
                                                                 <canvas id="update-chart-1" height="50"></canvas>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="card-footer">
-                                                        <p class="text-white m-b-0"><i class="feather icon-clock text-white f-14 m-r-10"></i>update : 2:15 am</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -356,16 +230,13 @@
                                                     <div class="card-block">
                                                         <div class="row align-items-end">
                                                             <div class="col-8">
-                                                                <h4 class="text-white">290+</h4>
-                                                                <h6 class="text-white m-b-0">Page Views</h6>
+                                                                <h4 class="text-white">TZS {{ total_expense|floatformat:0 }}</h4>
+                                                                <h6 class="text-white m-b-0">Total Expenses</h6>
                                                             </div>
                                                             <div class="col-4 text-right">
                                                                 <canvas id="update-chart-2" height="50"></canvas>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="card-footer">
-                                                        <p class="text-white m-b-0"><i class="feather icon-clock text-white f-14 m-r-10"></i>update : 2:15 am</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -374,16 +245,13 @@
                                                     <div class="card-block">
                                                         <div class="row align-items-end">
                                                             <div class="col-8">
-                                                                <h4 class="text-white">145</h4>
-                                                                <h6 class="text-white m-b-0">Task Completed</h6>
+                                                                <h4 class="text-white">TZS {{ balance|floatformat:0 }}</h4>
+                                                                <h6 class="text-white m-b-0">Balance</h6>
                                                             </div>
                                                             <div class="col-4 text-right">
                                                                 <canvas id="update-chart-3" height="50"></canvas>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="card-footer">
-                                                        <p class="text-white m-b-0"><i class="feather icon-clock text-white f-14 m-r-10"></i>update : 2:15 am</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -392,22 +260,19 @@
                                                     <div class="card-block">
                                                         <div class="row align-items-end">
                                                             <div class="col-8">
-                                                                <h4 class="text-white">500</h4>
-                                                                <h6 class="text-white m-b-0">Downloads</h6>
+                                                                <h4 class="text-white">TZS {{ monthly_saving|floatformat:0 }}</h4>
+                                                                <h6 class="text-white m-b-0">Saving This Month</h6>
                                                             </div>
                                                             <div class="col-4 text-right">
                                                                 <canvas id="update-chart-4" height="50"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="card-footer">
-                                                        <p class="text-white m-b-0"><i class="feather icon-clock text-white f-14 m-r-10"></i>update : 2:15 am</p>
-                                                    </div>
                                                 </div>
                                             </div>
                                             <!-- task, page, download counter  end -->
 
-                                            <!--  sale analytics start -->
+                                            <!-- Add Transaction Form-->
                                             <div class="col-xl-12 col-md-12">
                                                 <div class="card">
                                                     <div class="card-header">
@@ -444,7 +309,6 @@
                                                                     {{ form.description.label_tag }}  
                                                                     {{ form.description }}
                                                                 </div>
-                                                                {% comment %} {{ form.as_p }} {% endcomment %}
                                                                 <button type="submit" class="btn btn-secondary btn-radius-0">Add Transaction</button>
                                                             </form>
                                                         </div>
@@ -456,10 +320,6 @@
                                         </div>
                                     </div>
                                 </div>
-
-                                {% comment %} <div id="styleSelector">
-
-                                </div> {% endcomment %}
                             </div>
                         </div>
                     </div>

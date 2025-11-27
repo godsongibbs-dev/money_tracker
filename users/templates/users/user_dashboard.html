@@ -85,14 +85,7 @@
                                     </ul>
                                 </div>
                             </li>
-                            {% comment %} <li class="header-notification">
-                                <div class="dropdown-primary dropdown">
-                                    <div class="displayChatbox dropdown-toggle" data-toggle="dropdown">
-                                        <i class="feather icon-message-square"></i>
-                                        <span class="badge bg-c-green">3</span>
-                                    </div>
-                                </div>
-                            </li> {% endcomment %}
+                          
                             <li class="user-profile header-notification">
                                 <div class="dropdown-primary dropdown">
                                     <div class="dropdown-toggle" data-toggle="dropdown">
@@ -244,80 +237,7 @@
             <!-- Sidebar inner chat end-->
             <div class="pcoded-main-container">
                 <div class="pcoded-wrapper">
-                    <nav class="pcoded-navbar">
-                        <div class="pcoded-inner-navbar main-menu">
-                            <div class="pcoded-navigatio-lavel">Admin Profle</div>
-                            <ul class="pcoded-item pcoded-left-item">
-                                   
-                                <li class="active">
-                                    <a href="{% url 'dashboard' %}">
-                                        <span class="pcoded-micon"><i class="feather icon-user"></i></span>
-                                        <span class="pcoded-mtext">{{ user.username }}</span>
-                                    </a>
-                                    <hr style="background: grey;">
-                                </li>
-                            </ul>
-                            <div class="pcoded-navigatio-lavel">Navigation</div>
-                            <ul class="pcoded-item pcoded-left-item">
-                                {% if user.is_authenticated %}
-                                <li class="active">
-                                    <a href="{% url 'users:user_dashboard' %}">
-                                        <span class="pcoded-micon"><i class="feather icon-layout"></i></span>
-                                        <span class="pcoded-mtext">Dashboard</span>
-                                    </a>
-                                </li>
-                                {% endif %}
-
-                            </ul>
-                            <ul class="pcoded-item pcoded-left-item">
-                                <li class=" ">
-                                    <a href="{% url 'transaction:transaction_list' %}">
-                                        <span class="pcoded-micon"><i class="feather icon-credit-card"></i></span>
-                                        <span class="pcoded-mtext">Transactions</span>
-                                    </a>
-                                </li>
-                            </ul>
-                            <ul class="pcoded-item pcoded-left-item">
-                               <li class=" ">
-                                    <a href="chat.htm">
-                                        <span class="pcoded-micon"><i class="feather icon-pie-chart"></i></span>
-                                        <span class="pcoded-mtext">Budget</span>
-                                    </a>
-                                </li>
-                                <li class=" ">
-                                    <a href="{% url 'transaction:category_list' %}">
-                                        <span class="pcoded-micon"><i class="feather icon-list"></i></span>
-                                        <span class="pcoded-mtext">Categories</span>
-                                    </a>
-                                </li>
-                            </ul>
-                            <ul class="pcoded-item pcoded-left-item">
-                               <li class=" ">
-                                    <a href="chat.htm">
-                                        <span class="pcoded-micon"><i class="feather icon-file-text"></i></span>
-                                        <span class="pcoded-mtext">Reports </span>
-                                    </a>
-                                </li>
-                            </ul>
-                            <ul class="pcoded-item pcoded-left-item">
-                                <li class=" ">
-                                    <a href="{% url 'users:profile' %}">
-                                        <span class="pcoded-micon"><i class="feather icon-user"></i></span>
-                                        <span class="pcoded-mtext">Profile</span>
-                                    </a>
-                                </li>
-                            </ul>
-                            <div class="pcoded-navigatio-lavel">End Session</div>
-                            <ul class="pcoded-item pcoded-left-item">
-                                <li class=" ">
-                                    <a href="{% url 'transaction:transaction_list' %}">
-                                        <span class="pcoded-micon"><i class="feather icon-lock"></i></span>
-                                        <span class="pcoded-mtext">Logout</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </nav>
+                    {% include 'sidebar.html' %}
                     <div class="pcoded-content">
                         <div class="pcoded-inner-content">
                             <div class="main-body">
@@ -439,55 +359,7 @@
                                                    
                                                 </div>
                                             </div>
-                                            <!--  sale analytics end -->
-                                            <!-- social download  start -->
-                                            <div class="col-xl-4 col-md-6">
-                                                <div class="card social-card bg-simple-c-blue">
-                                                    <div class="card-block">
-                                                        <div class="row align-items-center">
-                                                            <div class="col-auto">
-                                                                <i class="feather icon-trending-up f-34 text-c-blue social-icon"></i>
-                                                            </div>
-                                                            <div class="col">
-                                                                <h6 class="m-b-0">Add Income</h6>
-                                                                
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <a href="#!" class="download-icon"><i class="feather icon-arrow-down"></i></a>
-                                                </div>
-                                            </div>
-                                            <div class="col-xl-4 col-md-6">
-                                                <div class="card social-card bg-simple-c-pink">
-                                                    <div class="card-block">
-                                                        <div class="row align-items-center">
-                                                            <div class="col-auto">
-                                                                <i class="feather icon-credit-card f-34 text-c-pink social-icon"></i>
-                                                            </div>
-                                                            <div class="col">
-                                                                <h6 class="m-b-0">Add Expense</h6>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <a href="#!" class="download-icon"><i class="feather icon-arrow-down"></i></a>
-                                                </div>
-                                            </div>
-                                            <div class="col-xl-4 col-md-12">
-                                                <div class="card social-card bg-simple-c-green">
-                                                    <div class="card-block">
-                                                        <div class="row align-items-center">
-                                                            <div class="col-auto">
-                                                                <i class="feather icon-bar-chart-2 f-34 text-c-green social-icon"></i>
-                                                            </div>
-                                                            <div class="col">
-                                                                <h6 class="m-b-0">Reports</h6>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <a href="#!" class="download-icon"><i class="feather icon-arrow-down"></i></a>
-                                                </div>
-                                            </div>
-                                            <!-- social download  end -->
+                                            
                                         </div>
                                     </div>
                                 </div>

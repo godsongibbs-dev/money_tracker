@@ -1,0 +1,90 @@
+<nav class="pcoded-navbar">
+    <div class="pcoded-inner-navbar main-menu">
+        
+        {% if request.user.is_superuser %}
+            <div class="pcoded-navigatio-lavel">Admin Navigation</div>
+            <ul class="pcoded-item pcoded-left-item">
+                <li class="">
+                    <a href="{% url 'dashboard' %}">
+                        <span class="pcoded-micon"><i class="feather icon-home"></i></span>
+                        <span class="pcoded-mtext">Dashboard</span>
+                    </a>
+                </li>
+            </ul>
+            {% else %}
+            <div class="pcoded-navigatio-lavel">User Navigation</div>
+            <ul class="pcoded-item pcoded-left-item">
+                <li class="">
+                    <a href="{% url 'users:user_dashboard' %}">
+                        <span class="pcoded-micon"><i class="feather icon-home"></i></span>
+                        <span class="pcoded-mtext">Dashboard</span>
+                    </a>
+                </li>
+        {% endif %}
+        
+        <div class="pcoded-navigatio-lavel">Transactions Management</div>
+        <ul class="pcoded-item pcoded-left-item">
+            <li class=" ">
+                <a href="{% url 'transaction:transaction_list' %}">
+                    <span class="pcoded-micon"><i class="feather icon-credit-card"></i></span>
+                    <span class="pcoded-mtext">Transactions</span>
+                </a>
+            </li>
+            <li class=" ">
+                <a href="{% url 'income:income_list' %}">
+                    <span class="pcoded-micon"><i class="feather icon-trending-up"></i></span>
+                    <span class="pcoded-mtext">Income</span>
+                </a>
+            </li>
+                <li class=" ">
+                <a href="chat.htm">
+                    <span class="pcoded-micon"><i class="feather icon-minus-circle"></i></span>
+                    <span class="pcoded-mtext">Expenses</span>
+                </a>
+            </li>
+        </ul>
+        <div class="pcoded-navigatio-lavel">Financial Planning</div>
+        <ul class="pcoded-item pcoded-left-item">
+            <li class=" ">
+                <a href="">
+                    <span class="pcoded-micon"><i class="feather icon-pie-chart"></i></span>
+                    <span class="pcoded-mtext">Budget</span>
+                </a>
+            </li>
+            <li class=" ">
+                <a href="{% url 'transaction:category_list' %}">
+                    <span class="pcoded-micon"><i class="feather icon-list"></i></span>
+                    <span class="pcoded-mtext">Categories</span>
+                </a>
+            </li>
+        </ul>
+        <div class="pcoded-navigatio-lavel">Analystics & Insights</div>
+        <ul class="pcoded-item pcoded-left-item">
+            <li class=" ">
+                <a href="">
+                    <span class="pcoded-micon"><i class="feather icon-file-text"></i></span>
+                    <span class="pcoded-mtext">Reports</span>
+                </a>
+            </li>
+        </ul>
+        <div class="pcoded-navigatio-lavel">End Session</div>
+        <ul class="pcoded-item pcoded-left-item">
+            <li class=" ">
+                <a href="{% url 'users:logout' %}">
+                    <span class="pcoded-micon"><i class="feather icon-lock"></i></span>
+                    <span class="pcoded-mtext">Logout</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="pcoded-navigatio-lavel">Support / Help</div>
+        <ul class="pcoded-item pcoded-left-item">
+            <li class="">
+                <a href="#" target="_blank">
+                    <span class="pcoded-micon"><i class="feather icon-headphones"></i></span>
+                    <span class="pcoded-mtext">AI Support Issue</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</nav>

@@ -139,17 +139,24 @@ def user_dashboard(request):
     # Fetch only this user's transactions
     transactions = Transaction.objects.filter(user=request.user).order_by('-date')[:10] # get latest 10 transactions
 
+    # Full queryset for calculations (no slice)
+    all_transactions = Transaction.objects.filter(user=request.user)
+
     # Calculate total income and expenses
-    total_income = transactions.filter(transaction_type='income').aggregate(Sum('amount'))['amount__sum'] or 0
-    total_expense = transactions.filter(transaction_type='expense').aggregate(Sum('amount'))['amount__sum'] or 0
+    # total_income = transactions.filter(transaction_type='income').aggregate(Sum('amount'))['amount__sum'] or 0
+    total_income = all_transactions.filter(transaction_type='income').aggregate(Sum('amount'))['amount__sum'] or 0
+    total_expense = all_transactions.filter(transaction_type='expense').aggregate(Sum('amount'))['amount__sum'] or 0
     balance = total_income - total_expense
     
     # Monthly Calculations
     current_month = timezone.now().month
     current_year = timezone.now().year
     
+    # 2. Latest 10 for dashboard list
+    latest_transactions = all_transactions.order_by('-date')[:10]
+    
     # Monthly filter (note the double underscores)
-    monthly_transactions = transactions.filter(date__month=current_month, date__year=current_year)
+    monthly_transactions = all_transactions.filter(date__month=current_month, date__year=current_year)
 
     # Monthly totals
     monthly_income = monthly_transactions.filter(transaction_type='income').aggregate(total=models.Sum('amount'))['total'] or 0
@@ -171,23 +178,6 @@ def user_dashboard(request):
 
     return render(request, 'users/user_dashboard.html', context)
 
-@login_required
-def admin_dashboard(request):
-    # Dashboard for admin users - check admin role
-    if not is_admin(request.user):
-        messages.error(request, "You don't have permission to access the admin dashboard.")
-        return redirect('users:user_dashboard')
-    
-    users = CustomUser.objects.filter(role='user')
-    admin_count = CustomUser.objects.filter(role='admin').count()
-    total_users = CustomUser.objects.count()
-    
-    context = {
-        'users': users,
-        'admin_count': admin_count,
-        'total_users': total_users,
-    }
-    return render(request, 'users/admin_dashboard.html',context)
 
 @login_required
 def view_user_dashboard(request,user_id):

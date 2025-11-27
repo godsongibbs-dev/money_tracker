@@ -258,80 +258,7 @@
             <!-- Sidebar inner chat end-->
             <div class="pcoded-main-container">
                 <div class="pcoded-wrapper">
-                    <nav class="pcoded-navbar">
-                        <div class="pcoded-inner-navbar main-menu">
-                            <div class="pcoded-navigatio-lavel">Admin Profle</div>
-                            <ul class="pcoded-item pcoded-left-item">
-                                   
-                                <li class="active">
-                                    <a href="{% url 'dashboard' %}">
-                                        <span class="pcoded-micon"><i class="feather icon-user"></i></span>
-                                        <span class="pcoded-mtext">{{ user.username }}</span>
-                                    </a>
-                                    <hr style="background: grey;">
-                                </li>
-                            </ul>
-                            <div class="pcoded-navigatio-lavel">Navigation</div>
-                            <ul class="pcoded-item pcoded-left-item">
-                                {% if user.is_authenticated %}
-                                <li class="">
-                                    <a href="{% url 'users:user_dashboard' %}">
-                                        <span class="pcoded-micon"><i class="feather icon-layout"></i></span>
-                                        <span class="pcoded-mtext">Dashboard</span>
-                                    </a>
-                                </li>
-                                {% endif %}
-
-                            </ul>
-                            <ul class="pcoded-item pcoded-left-item">
-                                <li class=" ">
-                                    <a href="{% url 'transaction:transaction_list' %}">
-                                        <span class="pcoded-micon"><i class="feather icon-credit-card"></i></span>
-                                        <span class="pcoded-mtext">Transactions</span>
-                                    </a>
-                                </li>
-                            </ul>
-                            <ul class="pcoded-item pcoded-left-item">
-                               <li class=" ">
-                                    <a href="chat.htm">
-                                        <span class="pcoded-micon"><i class="feather icon-pie-chart"></i></span>
-                                        <span class="pcoded-mtext">Budget</span>
-                                    </a>
-                                </li>
-                                <li class=" ">
-                                    <a href="chat.htm">
-                                        <span class="pcoded-micon"><i class="feather icon-list"></i></span>
-                                        <span class="pcoded-mtext">Categories</span>
-                                    </a>
-                                </li>
-                            </ul>
-                            <ul class="pcoded-item pcoded-left-item">
-                               <li class=" ">
-                                    <a href="chat.htm">
-                                        <span class="pcoded-micon"><i class="feather icon-file-text"></i></span>
-                                        <span class="pcoded-mtext">Reports </span>
-                                    </a>
-                                </li>
-                            </ul>
-                            <ul class="pcoded-item pcoded-left-item">
-                                <li class=" ">
-                                    <a href="{% url 'users:profile' %}">
-                                        <span class="pcoded-micon"><i class="feather icon-user"></i></span>
-                                        <span class="pcoded-mtext">Profile</span>
-                                    </a>
-                                </li>
-                            </ul>
-                            <div class="pcoded-navigatio-lavel">End Session</div>
-                            <ul class="pcoded-item pcoded-left-item">
-                                <li class=" ">
-                                    <a href="{% url 'transaction:transaction_list' %}">
-                                        <span class="pcoded-micon"><i class="feather icon-lock"></i></span>
-                                        <span class="pcoded-mtext">Logout</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </nav>
+                    {% include 'sidebar.html' %}
                     <div class="pcoded-content">
                         <div class="pcoded-inner-content">
                             <!-- Main-body start -->
@@ -349,19 +276,6 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            {% comment %} <div class="col-lg-4">
-                                                <div class="page-header-breadcrumb">
-                                                    <ul class="breadcrumb-title">
-                                                        <li class="breadcrumb-item">
-                                                            <a href="index-1.htm"> <i class="feather icon-home"></i>
-                                                            </a>
-                                                        </li>
-                                                      
-                                                        <li class="breadcrumb-item"><a href="#!">User Profile</a>
-                                                        </li>
-                                                    </ul>
-                                                </div>
-                                            </div> {% endcomment %}
                                         </div>
                                     </div>
                                     <!-- Page-header end -->

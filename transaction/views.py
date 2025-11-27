@@ -37,6 +37,35 @@ def category_list(request):
     categories = Category.objects.filter(user=request.user)
     return render(request, 'transaction/category_list.html', {'categories': categories})
 
+# Edit Category
+@login_required
+def edit_category(request, category_id):
+    category = get_object_or_404(Category, id=category_id, user=request.user)
+    if request.method == 'POST':
+        name = request.POST.get('name')
+        type_ = request.POST.get('type')
+        
+        # Validation
+        if not name:
+            messages.error(request, "Category name is required.")
+            return redirect('transaction:category_list')
+        
+        category.name = name
+        category.type = type_
+        category.save()
+        messages.success(request, f"Category '{name}' updated successfully.")
+        return redirect('transaction:category_list')
+    return render(request, 'transaction/edit_category.html', {'category': category})
+
+# Delete Category
+@login_required
+def delete_category(request, category_id):
+    category = get_object_or_404(Category, id=category_id, user=request.user)
+    category.delete()
+    messages.success(request, f"Category '{category.name}' deleted successfully.")
+    return redirect('transaction:category_list')
+
+
 # Create a Transaction List
 @login_required
 # Only fetch transaction of the logged-in user
